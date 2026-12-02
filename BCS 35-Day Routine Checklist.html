@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BCS Preliminary – 35-Day Routine Checklist</title>
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#16211c;--mut:#5b6862;--line:#dfe4de;--g:#0c5b45;--r:#c9302c;--gl:#e3f0ea;
+--c1:#0c5b45;--c2:#7a3e9d;--c3:#b4560b;--c4:#1f5fa8;--c5:#b0264f;--c6:#5a6b00;--c7:#4a5560;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1512;--card:#18211d;--ink:#e8efea;--mut:#9aa9a1;--line:#2b3731;--g:#4cc39a;--gl:#173a2e;--r:#ff7a73;
+--c1:#4cc39a;--c2:#c493e6;--c3:#f0975a;--c4:#7db4f0;--c5:#f0809f;--c6:#c4d65a;--c7:#9fb0bd}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hind Siliguri","Segoe UI",system-ui,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1{font-size:1.45rem;margin:6px 0 2px;letter-spacing:-.01em}
+.sub{color:var(--mut);font-size:.9rem;margin:0 0 14px}
+.top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.top label{font-size:.85rem;color:var(--mut)}
+input[type=date]{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+button{font:inherit;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.st b{display:block;font-size:1.35rem}.st span{font-size:.8rem;color:var(--mut)}
+.bar{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--g);width:0;transition:width .25s}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:16px}
+.d{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:7px;padding:6px 0;font-size:.82rem;position:relative}
+.d.part{background:var(--gl)}
+.d.full{background:var(--g);color:#fff;border-color:var(--g)}
+.d.today{outline:2px solid var(--r);outline-offset:1px}
+.d.sel{box-shadow:0 0 0 2px var(--ink)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 14px}
+.nav h2{margin:0;font-size:1.2rem;text-align:center}
+.nav small{display:block;color:var(--mut);font-weight:400;font-size:.8rem}
+.sec{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:10px 14px 8px;margin-bottom:10px}
+.sec h3{margin:0 0 4px;font-size:.98rem;color:var(--c);display:flex;justify-content:space-between;gap:8px}
+.sec h3 em{font-style:normal;font-weight:400;color:var(--mut);font-size:.8rem;white-space:nowrap}
+.it{display:flex;gap:9px;align-items:flex-start;padding:5px 0;cursor:pointer}
+.it input{margin-top:5px;width:18px;height:18px;accent-color:var(--c);flex:none}
+.it span{overflow-wrap:anywhere}
+.it input:checked+span{color:var(--mut);text-decoration:line-through}
+.note{font-size:.82rem;color:var(--mut);margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.rst{border:1px solid var(--line);background:none;color:var(--mut);border-radius:6px;padding:4px 10px;font-size:.8rem}
+</style></head><body><div class="w">
+<h1>BCS Preliminary – 35-Day Routine</h1>
+<p class="sub">Six parts every day, based on your study-plan PDF. Tick items as you finish them; progress saves in this browser.</p>
+<div class="top"><label>Day 1 starts on <input type="date" id="start"></label><button class="rst" id="rst">Reset all ticks</button></div>
+<div class="stats"><div class="st"><b id="sd">–</b><span>Today</span></div><div class="st"><b id="sp">0%</b><span>Overall done</span></div><div class="st"><b id="ss">0</b><span>Days completed</span></div></div>
+<div class="bar"><i id="pb"></i></div>
+<div class="strip" id="strip"></div>
+<div class="nav"><button id="prev">‹ Prev</button><h2 id="ttl"></h2><button id="next">Next ›</button></div>
+<div id="day"></div>
+<p class="note">Rest days: the plan allows 1–2 days off for urgent needs, so just shift your start date or continue from the next unticked day. Bangladesh Affairs Days 9–13 and the Current Affairs list (2015–16 items) were not fully specified in the source PDF; update them with the latest material.</p>
+</div>
+<script>
+const R=(t,n)=>Array(n).fill(t);
+const P1=["Civics & Good Governance Ch 1–3 (Prof. Mazharul)","Language, grammar, usage/misusage; Spelling & sentence correction","Terminology (Poribhasha); Letters (Borno)","Synonyms; Antonyms","Words, number words; Grammar books & authors; Bangla Abhidhan","Dhatu; Prakriti & Pratyay","Sandhi; Sound (Dhoni) & sound change","Samas","Pad; Bakya; Tense; Chhando; Bhab-shomprosaron; Letter writing","Extra: Natwa-Shatwa, punctuation, proverbs; Prefix, Suffix, word meanings (board book)","Review all grammar topics (Days 1–10)","Origin of Bengali people, language & script, printing; Literary periods; Charyapad & Padakarta; Muslim & translation lit; Andhakar Yug; Shunya Puran, Sekh Shubhodaya, Niranjaner Rushma","Srikrishnakirtan; Chaitanya & Vaishnava padabali; Mymensingh Gitika; Mangal Kabya; Ramayana, Mahabharata","Puthi & Nath lit; Kabiyal, Shayer; Panchali, Tappa, folk lit; Abdul Hakim, Alaol, Anthony Firingi, William Jones; Kabi Kankan, Kanahari Datta; Chandidas & Chandidas problem, Boru Chandidas; Chandrabati, Govindadas, Krittibas, Koreshi Magan Thakur","Gyandas; Daulat Ujir Bahram Khan; Daulat Kazi; Dwij Banshidas; Bijoy Gupta; Vidyapati; Bharatchandra; Manik Datta; Maladhar Basu; Mukundaram; Ramnidhi Gupta; Ramprasad Sen; Shah Muhammad Sagir; Syed Sultan; Shah M. Garibullah","Revise all Ancient literature (+ Assurance digest)",...R("Science MCQ (Oracle / MP3)",10),...R("Computer (easy guide)",9)];
+const P2=["Jibanananda Das; Kusumkumari Das; Amiya Chakrabarti; Arj Ali Matubbar; Mahmudul Haque; Mofazzal Haider","Rabindranath Tagore; Swarnakumari Devi; Henry Derozio; Abu Rushd; Shahidullah Zahir; Mohammad Nasiruddin; Monsur Uddin","Ishwar Chandra Vidyasagar; Nilima Ibrahim; Zahir Raihan; Ishwar Chandra Gupta; Imdadul Haq Milan; Muhammad Barkatullah","Civics & Good Governance Ch 4–6 (Prof. Mazharul)","Kazi Nazrul Islam; Nawab Faizunnesa; Munier Chowdhury; Ranesh Dasgupta; Mamunur Rashid; Muhammad Mazharul Haq","Jasimuddin; Kamini Roy; Ahsan Habib; Ahmed Sharif; Askar Ibne Shaikh; Narendra Biswas","Michael Madhusudan Dutt; Selina Hossain; Ruknuzzaman Khan; Syed Mujtaba Ali; Jatindramohan Bagchi; Joshua & John Clark Marshman","Kaykobad; Rokeya Khatun; William Carey; Ahmed Sofa; Ashraf Siddiqui; D. L. Roy","Farrukh Ahmed; Anurupa Devi; Kazi Abdul Wadud; Kazi Imdadul Haq; Kazi Motahar Hossain; Eyakub Ali Chowdhury","Mir Mosharraf Hossain; Jahanara Imam; Kangal Harinath; Girish Chandra Sen; Girish Chandra Ghosh; Jagadish Chandra Bose","Manik Bandyopadhyay; Begum Rokeya; Badruddin Umar; Faiz Ahmed; Chandra Kumar De; Shikshacharya Zainul Abedin","Pramatha Chowdhury; Sufia Kamal; Dr. Muhammad Shahidullah; Muhammad Enamul Haq; Kaliprasanna Singha; Kaliprasanna Ghosh","Bankim Chandra; Vidyabinodini; Bande Ali Mia; Bijon Bhattacharya; Bibhutibhushan Bandyopadhyay; Krishnachandra Majumdar","Sarat Chandra; Shamsun Nahar Mahmud; Abul Hasan; Abul Hossain; Abul Hussain","Shamsur Rahman; Taslima Nasrin (know her books); Rudra Muhammad Shahidullah; Shawkat Osman; Shawkat Ali; Golam Mostofa","Nirmalendu Goon; Mahmuda Khatun Siddiqua; Peary Chand Mitra; Pramatha Mitra; Dinabandhu Mitra; Dakshinaranjan Mitra Majumdar; Jagadish Gupta","Al Mahmud; Alauddin Al Azad; S. Wazed Ali; Kamrul Hassan; George Abraham Grierson; Muhammad Barkatullah","Sheikh Hasina (her books); Humayun Ahmed; Humayun Azad; Humayun Kabir; Haraprasad Shastri; Sardar Jayenuddin","Bangabandhu Sheikh Mujib (board book); Hasan Hafizur Rahman; Shah Abdul Karim; Selim Al Deen; Abul Fazal; Nazibur Rahman Sahityaratna","Syed Ismail Hossain Siraji; Hemchandra Bandyopadhyay; Nabin Chandra Sen; Abul Mansur Ahmed; Abdul Ghaffar Chowdhury; Atul Prasad Sen","Sukanta Bhattacharya; Syed Mujtaba Ali; Somen Chanda; Sukumar Ray; Sudhindranath Dutta; Sanaul Haq","Syed Shamsul Haque; Suniti Kumar Chattopadhyay; Shamsuzzaman Khan; Kabir Chowdhury; Syed Ali Ahsan; Govindachandra Das","Syed Waliullah; Hasan Azizul Haque; Sikandar Abu Zafar; Samar Sen; Serajul Islam Chowdhury; Saeed Ahmed","Shamsuddin Abul Kalam; Abul Kalam Shamsuddin; Abu Zafar Shamsuddin; Abu Zafar Obaidullah; Abu Hena Mostafa Kamal; Abdullah Al Mamun; Abdus Shakur","Abu Ishaque; Abdul Mannan Syed; Mustafa Monwar; Muhammad Abdul Hai; Mrityunjay Vidyalankar; Mutaher Hossain Chowdhury; Muhammad Akram Khan; Gopal Haldar","Buddhadeb Bose; Biharilal Chakraborty; Bipradas Barua; Bishnu Dey; Bashir Ahmed (as listed); Mahadev Saha; Manoel da Assumpção; Damodar Mukhopadhyay","Annadashankar Ray; Akhtaruzzaman Elias; Anwar Pasha; Achintyakumar Sengupta; Atul Chandra Gupta; Advaita Malla Barman","Tarashankar Bandyopadhyay; Daud Haider; Dilara Hashem; Dinesh Chandra Sen; Dom Antonio; Nurul Momen; Panchanan Karmakar; Basanta Ranjan Roy","Rammohan Roy; Ram Ram Basu; Rashid Karim; Lalon Shah; Shahid Quadri; Shahidullah Kaiser; Satinath Bhaduri; Abdullah Al-Muti Sharafuddin","Satyendranath Dutta; Rafiqul Islam; Samaresh Basu; Jatindramohan Bagchi; Mohitlal Majumdar; Muhammad Lutfar Rahman; Muhammad Moniruzzaman; A.N.M. Bazlur Rashid","Revise Days 1–10 writers; Revise Days 11–21 writers; Revise Days 22–31 writers","Binoy Ghosh; Razia Khan; Sunil Gangopadhyay; Helal Hafiz; Fazal Shahabuddin (add any missed writers)","Famous novels, dramas, poems, travelogues, epics, short stories, children's books, farce, autobiographies, essays; Births/deaths/birthplaces of writers; English influence on Bangla lit; Language Movement & Liberation War literature; Panchapandava; Shikha journal & editors; Kallol group writers","Bangla Academy; Asiatic Society of Bangladesh; Fort William College; Muslim Sahitya Samaj; Bangiya Musalman Sahitya Samiti; Hindu College & Young Bengal; Mohammedan Literary Society; Journals & their editors; Characters, works, authors; Poetry lines & quotes; Titles (Upadhi) & pen names; Islamic writings","Revise Days 31–34 topics"];
+const P3=["National affairs; Bangladesh national achievements; History & janapad of Bengal","Ancient, medieval, modern Bengal (324 BC – 1800+)","Political history of Bengal: 1900–1947, 1954, 1966, 1968–69, 1970","Complete Liberation War 1971 and later events","Constitution","Law, judiciary, government system; Population, census, ethnic groups & tribes","Economy; Industry & trade","Agriculture; Culture; Archaeological sites","Gap in PDF: Class 8 board book (suggested)","Gap in PDF: Class 9 board book (suggested)","Gap in PDF: Class 11 board book (suggested)","Gap in PDF: Economic Review & priority topics (suggested)","Gap in PDF: MP3 / Ajker Bishwa practice (suggested)","Development, banking, awards, sports","Bangladesh in international arena; Domestic organisations","Government system; Political system of Bangladesh","Review Days 1–8","Review Days 9–16","AFD notes: Citizens' good-to-know book; Confused-question solutions; Women's contribution in the world","AFD notes: Unfinished Memoirs; Class 9 society notes (Samad Azad)","Review Days 19–20",...R("Geography textbook – Samad Azad",4),...R("Geography textbook – AFD",5),...R("Geography – Oracle / MP3 / Professors",4),"Geography textbook review"];
+const P4=["UN introduction; Main organs of the UN","UN specialised agencies (ILO, WHO, UNESCO, UNICEF, FAO, World Bank, IMF, WTO, IAEA, UNDP, UNHCR, UNFPA); International volunteer orgs; Human rights orgs","Regional political orgs (Commonwealth, NAM, OIC); Regional blocs (EU, AU, Arab League, OAS, SCO, GCC); Regional economic orgs (SAARC, BIMSTEC, ASEAN, ECO…)","Economic & trade orgs: G-7, D-8, G-15, G-20, G-77, ADB, OPEC, APEC, CIRDAP, BRICS, IDB","Military alliances (NATO, AUKUS/ANZUS); Trade agreements (NAFTA, AFTA, EFTA, APTA, COMESA, BCIM, Mercosur); Banks (IMF, World Bank, NDB, AIIB, ADB, IDB); Wikileaks, JICA","World history: ancient civilisations & indigenous groups","World history: important wars","Review Days 1–7","Environment & climate conferences; Environmental orgs, awards, days","Treaties, protocols, conventions; Bangladesh signature/ratification; Environment terms; Disasters & key years","Diplomacy; Newspapers, news agencies, satellite channels; Central banks, currencies; Political figures, philosophers, artists, women, titles & quotes","Other key facts; Analysis of past BCS/PSC questions","Continents, boundaries, religions; Asia; Europe","Africa; North & South America; Oceania","Oceans, seas, lakes, ports, islands, rivers, canals, waterfalls, mountains, plateaus; Nicknames; Old & new names","International security & state power: states & governments, colonies, languages, treaties, legislatures, national symbols, medals, military pacts, guerrilla groups","Review Days 1–4","Sports; Wars & revolutions; Systems; Astronomy, solar system, space missions; Largest & smallest","Books; Days & years; Famous people; Organisations; Abbreviations; Review all days","Current affairs: Bangladesh in the satellite age; 4th-gen tech university; Autistic academy; New aircraft & warships; Sea port; Power projects; GDP & per-capita income; New Mymensingh division; Seven Summits","Current affairs: Padma Bridge; Metro rail; Rooppur nuclear plant; Nordic embassies; Mother Language Institute; COP 21; TPP; New Development Bank; AIIB","Current affairs: Missile systems; Economic zones; Recent awards; Recent elections; Recently deceased; Bir Angona; Sustainable Development Goals; Brexit; Syria, Yemen, Iran issues; Refugee crisis in Europe","Current affairs: Silk Route; China & South China Sea, Taiwan; Modi visit; Enclave exchange; BBIN, MVA; Blue Economy; US election; North Korea","Current affairs: Nepal; Local elections; Reports & indices; Nobel prize; Budget & Economic Review; Panama Papers; Rohingya; Olympics; Summits","Civics & Good Governance Ch 7–10 (Prof. Mazharul)","Arithmetic","Arithmetic","Algebra","Algebra","Geometry","Geometry","Redo Days 26–32 (Arithmetic, Algebra, Geometry)","Probability; Statistics","Permutation & combination","Redo Days 33–34; Review everything"];
+const L=["Periods & durations; Titles; Past questions (varsity admission & job solutions)","Literary terms; Genres; Love-related works; Pen names; Related works","Man/Woman-related works; Mother-related; Children-related; Brother, daughter, husband-related works","Anglo-Saxon; Middle English; Nobel Prize; Man Booker Prize","The Renaissance; Preparation; Edmund Spenser & others; University Wits","Elizabethan period; Shakespeare; Famous books & authors","Ben Jonson; Francis Bacon; Metaphysical poets, John Donne; Cavalier poets; Varsity & HSC syllabus","Neo-classical; Restoration (Locke, Congreve, Butler, Bunyan, Hobbes); English influence on Bangla lit","Augustan (Pope, Defoe, Swift, Fielding, Richardson, Addison); Age of Sensibility (Johnson, Burke, Gray, Goldsmith, Sheridan)","Romantic I: Keats, Wordsworth, Coleridge, Charles Lamb, Hazlitt; Politician literature","Romantic II: Shelley, Byron, Austen, Blake, Walter Scott; Indian literature","Victorian I: Tennyson, Browning, Arnold, Dickens, Karl Marx; Russian literature","American lit: Hemingway, Mark Twain, Faulkner, O'Henry, Poe, Ginsberg, De Quincey; French lit: Victor Hugo, Rousseau, Maupassant","Victorian II: George Eliot, Hardy, Darwin, Thackeray, Stevenson, Brontë sisters; German literature","Modern & Post-modern literature","Modern & Post-modern literature (continued)","Website MCQ practice (800+)"];
+const G=["Noun: Determiner, Gender, Number","Pronoun; Adjective; Adverb","Verb: Finite, Non-finite, Linking, Phrasal","Preposition","Conjunction; Composition","Idioms & Phrases (1)","Idioms & Phrases (2)","Clauses","Corrections (1)","Corrections (2)","Corrections (3)","Voice","Narration","Degree","Sentence","Spelling","Synonym","Antonym"];
+const P5=[...G,...L];
+const P6=[];
+const bcs=["BCS 36 → 30 (Q 1–7)","BCS 29 → 24 (Q 8–14)","BCS 23 → 17 (Q 15–21)","BCS 16 → 10 (Q 22–28)","Written mental ability (Q 108–116)"];
+bcs.forEach(x=>P6.push(x));
+const yrs={6:"2015",7:"2015",8:"2014",9:"2014",10:"2013",11:"2013",12:"2013",13:"2012",14:"2012/11",15:"2011",16:"2010",17:"2010/09",18:"2010/09/08",19:"2007",20:"2006"};
+let q=135;for(let d=6;d<=20;d++){const a=q,b=q+(d==7?7:6);P6.push(`Q ${a}–${b} (${yrs[d]})`);q=b+1}
+P6[6]="Q 142–149 (2015)";P6[7]="Q 150–156 (2014)";
+{let a=150;for(let d=8;d<=20;d++){P6[d-1]=`Q ${a}–${a+6} (${yrs[d]})`;a+=7}}
+P6[20]="Q 241–243 + pages 1171, 1183, 1191, 1199, 1205 (Assistant Judge)";
+for(let d=22;d<=31;d++){const a=269+7*(d-22);P6[d-1]=`Q ${a}–${d==31?337:a+6}`+(d==22?" (Primary school)":"")}
+P6[31]="Revise all notes";P6[32]="Revise all notes";P6[33]="Board book – Mahfuzul Alam; Computer file";P6[34]="Board book – Mahfuzul Alam; Computer file";
+const PARTS=[["Bangla, Governance, Science, Computer","c1","~90 min",P1],["Modern Bangla literature","c2","~60 min",P2],["Bangladesh Affairs & Geography","c3","~75 min",P3],["International, Current Affairs, Maths","c4","~75 min",P4],["English: Grammar & Literature","c5","~60 min",P5],["Job solution (past papers)","c6","~60 min",P6]];
+const WRAP=["Revise yesterday's notes","Solve 10 MCQs from today's topics","Note mistakes in your error log"];
+const el=id=>document.getElementById(id);
+let st={},start="",sel=1;
+try{st=JSON.parse(localStorage.getItem("bcs35")||"{}");start=localStorage.getItem("bcs35s")||""}catch(e){}
+if(!start){start=new Date().toISOString().slice(0,10)}
+const save=()=>{try{localStorage.setItem("bcs35",JSON.stringify(st));localStorage.setItem("bcs35s",start)}catch(e){}};
+const items=d=>{const o=[];PARTS.forEach((p,pi)=>{p[3][d-1].split(";").forEach((t,i)=>o.push({k:`${d}.${pi}.${i}`,t:t.trim(),pi}))});WRAP.forEach((t,i)=>o.push({k:`${d}.w.${i}`,t,pi:6}));return o};
+const prog=d=>{const it=items(d);return it.filter(x=>st[x.k]).length/it.length};
+const todayN=()=>{const a=new Date(start+"T00:00:00"),b=new Date();b.setHours(0,0,0,0);return Math.floor((b-a)/864e5)+1};
+function render(){
+const tn=todayN();el("sd").textContent=tn<1?"Starts soon":tn>35?"Done":"Day "+tn;
+el("start").value=start;
+let all=0,done=0,full=0;for(let d=1;d<=35;d++){const it=items(d),c=it.filter(x=>st[x.k]).length;all+=it.length;done+=c;if(c==it.length)full++}
+el("sp").textContent=Math.round(done/all*100)+"%";el("ss").textContent=full+" / 35";el("pb").style.width=(done/all*100)+"%";
+el("strip").innerHTML="";
+for(let d=1;d<=35;d++){const p=prog(d),b=document.createElement("button");b.className="d"+(p==1?" full":p>0?" part":"")+(d==tn?" today":"")+(d==sel?" sel":"");b.textContent=d;b.setAttribute("aria-label","Day "+d);b.onclick=()=>{sel=d;render()};el("strip").appendChild(b)}
+el("ttl").innerHTML=`Day ${sel} <small>${Math.round(prog(sel)*100)}% done${sel==tn?" · today":""}</small>`;
+const box=el("day");box.innerHTML="";
+const all2=items(sel);
+[...PARTS.map(p=>[p[0],p[1],p[2]]),["Daily wrap-up","c7","~20 min"]].forEach((p,pi)=>{
+const sec=document.createElement("div");sec.className="sec";sec.style.setProperty("--c",`var(--${p[1]})`);
+sec.innerHTML=`<h3>${p[0]}<em>${p[2]}</em></h3>`;
+all2.filter(x=>x.pi==pi).forEach(x=>{const l=document.createElement("label");l.className="it";const c=document.createElement("input");c.type="checkbox";c.checked=!!st[x.k];c.onchange=()=>{if(c.checked)st[x.k]=1;else delete st[x.k];save();render()};const s=document.createElement("span");s.textContent=x.t;l.append(c,s);sec.appendChild(l)});
+box.appendChild(sec)});
+}
+el("prev").onclick=()=>{if(sel>1){sel--;render()}};
+el("next").onclick=()=>{if(sel<35){sel++;render()}};
+el("start").onchange=e=>{if(e.target.value){start=e.target.value;save();sel=Math.min(35,Math.max(1,todayN()));render()}};
+el("rst").onclick=()=>{if(confirm("Clear all ticks?")){st={};save();render()}};
+sel=Math.min(35,Math.max(1,todayN()));
+render();
+</script></body></html>
